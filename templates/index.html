@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Risk Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="bank-header">
+
+    <div class="logo">
+        <span>ABC</span> Bank
+    </div>
+
+    <div class="header-text">
+        <h1>Credit Intelligence Portal</h1>
+        <p>
+            AI-powered loan assessment and financial evaluation system
+        </p>
+    </div>
+
+</header>
+    <div class="intro-card">
+
+<h2>
+Welcome to ABC Bank Credit Assessment
+</h2>
+
+<p>
+Complete the application form below. 
+Our AI-assisted system evaluates credit risk
+and provides recommendations to authorized bank officers.
+</p>
+
+</div>
+  <div class="application-section">
+
+    <div class="image-container">
+
+        <img src="{{ url_for('static', filename='loan.png') }}">
+
+        <h2>
+            Making borrowing simple and secure
+        </h2>
+
+        <p>
+            ABC Bank uses intelligent risk assessment
+            to help credit officers make informed decisions.
+        </p>
+
+    </div>
+<div class="form-container">
+
+    <h1>Loan Application Form</h1>
+    <p>Please provide your details for loan assessment.</p>
+
+    <form method="POST" action="/predict">
+
+        <h3>Personal Information</h3>
+    <div class="form-row">
+
+<div>
+<label>Age</label>
+<input type="number" name="age">
+</div>
+
+
+<div>
+<label>Annual Income</label>
+<input type="number" name="income">
+</div>
+
+</div>
+
+
+        <label>Employment Length (Years)</label>
+        <input 
+type="number"
+name="employment"
+min="0"
+required>
+
+
+        <label>Home Ownership</label>
+       <select name="home">
+
+       <option value="RENT">RENT</option>
+       <option value="OWN">OWN</option>
+      <option value="OTHER">OTHER</option>
+
+</select>
+
+
+        <h3>Loan Information</h3>
+
+
+        <label>Loan Amount</label>
+        <input type="number" name="loan_amount" required>
+
+
+        <label>Loan Intent</label>
+
+        <select name="intent">
+
+<option value="EDUCATION">EDUCATION</option>
+<option value="MEDICAL">MEDICAL</option>
+<option value="PERSONAL">PERSONAL</option>
+<option value="VENTURE">VENTURE</option>
+<option value="HOMEIMPROVEMENT">HOMEIMPROVEMENT</option>
+
+</select>
+
+
+
+        <label>Loan Grade</label>
+
+        <select name="loan_grade">
+
+            <option value="1">A</option>
+            <option value="2">B</option>
+            <option value="3">C</option>
+            <option value="4">D</option>
+            <option value="5">E</option>
+            <option value="6">F</option>
+            <option value="7">G</option>
+
+        </select>
+
+
+        <label>Interest Rate (%)</label>
+       <input 
+type="number"
+step="0.01"
+name="interest"
+min="0"
+max="40"
+required>
+
+
+        <label>Loan Percent Income</label>
+<input type="number" step="0.01" name="loan_percent" required>
+
+
+        <label>Credit History Length</label>
+        <input type="number" name="credit_history" required>
+
+
+        <label>Previous Default?</label>
+
+        <select name="default">
+
+            <option value="Y">Yes</option>
+            <option value="N">No</option>
+
+        </select>
+
+
+        <button type="submit">
+            Submit Application
+        </button>
+
+
+    </form>
+
+
+</div>
+
+    </div>
+    <div class="calculator-card">
+
+
+<h2>
+💰 Loan Affordability Check
+</h2>
+
+
+<p>
+Estimate your repayment ability before applying.
+</p>
+
+
+<div class="calc-inputs">
+
+<input
+    type="number"
+    id="monthlyIncome"
+    placeholder="Monthly Income">
+
+<input
+    type="number"
+    id="loanAmount"
+    placeholder="Loan Amount">
+</div>
+
+
+<button type="button" onclick="calculateLoan()">
+Calculate
+</button>
+
+
+<div class="calc-result" id="result">
+    Your estimated affordability will appear here.
+</div>
+
+
+</div>
+
+    <footer class="bank-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            <span>ABC</span> Bank
+        </div>
+
+
+        <div class="footer-info">
+
+            <h3>Credit Intelligence System</h3>
+
+            <p>
+                AI-assisted credit risk assessment platform
+                designed to support informed lending decisions.
+            </p>
+
+        </div>
+       
+
+
+        <div class="footer-links">
+
+            <p>Secure Banking</p>
+            <p>Privacy & Security</p>
+            <p>Customer Support</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 ABC Bank. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+<script>
+  
+
+function calculateLoan(){
+
+    let income = parseFloat(document.getElementById("monthlyIncome").value);
+    let loan = parseFloat(document.getElementById("loanAmount").value);
+
+    if(isNaN(income) || isNaN(loan)){
+        document.getElementById("result").innerHTML =
+        "Please enter both values.";
+        return;
+    }
+
+    let ratio = loan / (income * 12);
+
+    if(ratio <= 0.2){
+        document.getElementById("result").innerHTML =
+        "✅ Excellent affordability.";
+    }
+    else if(ratio <= 0.4){
+        document.getElementById("result").innerHTML =
+        "🟡 Moderate affordability.";
+    }
+    else{
+        document.getElementById("result").innerHTML =
+        "🔴 High loan burden.";
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>

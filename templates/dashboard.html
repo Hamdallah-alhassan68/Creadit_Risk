@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Bank Credit Dashboard</title>
+
+<link rel="stylesheet" 
+href="{{ url_for('static', filename='style.css') }}">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+<header class="bank-header">
+
+    <div class="logo">
+        <span>ABC</span> Bank
+    </div>
+
+    <div class="header-text">
+        <h1>Credit Intelligence Portal</h1>
+        <p>
+            AI-powered loan assessment and financial evaluation system
+        </p>
+    </div>
+
+</header>
+
+
+<div class="card">
+
+
+<h2>Prediction Result</h2>
+
+
+{% if result == "HIGH RISK" %}
+
+🔴 High Risk
+
+{% elif result == "NEEDS HUMAN REVIEW" %}
+
+🟡 Needs Review
+
+{% else %}
+
+🟢 Low Risk
+
+{% endif %}
+
+
+
+<p>
+Risk Probability:
+<strong>{{ probability }}%</strong>
+</p>
+
+
+
+</div>
+
+
+<div class="card">
+
+    <h2>Credit Risk Score</h2>
+
+    <canvas id="riskGauge"></canvas>
+
+</div>
+
+<div class="card">
+
+<h2>Risk Probability</h2>
+
+
+<canvas id="riskChart"></canvas>
+
+
+</div>
+<div class="card">
+
+    <h2>Feature Importance</h2>
+
+    <img
+        src="{{ url_for('static', filename='feature_importance.png') }}"
+        width="100%"
+    >
+
+</div>
+<!-- 4. ADD LOAN AFFORDABILITY HERE -->
+
+<div class="card">
+
+<h2>Recommendation</h2>
+
+
+{% if result == "HIGH RISK" %}
+
+<p>
+⚠ Loan Application requires further review.
+</p>
+
+
+{% else %}
+
+<p>
+✓ Loan Application risk level is acceptable.
+</p>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+</div>
+
+
+<footer class="bank-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            <span>ABC</span> Bank
+        </div>
+
+
+        <div class="footer-info">
+
+            <h3>Credit Intelligence System</h3>
+
+            <p>
+                AI-assisted credit risk assessment platform
+                designed to support informed lending decisions.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <p>Secure Banking</p>
+            <p>Privacy & Security</p>
+            <p>Customer Support</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 ABC Bank. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+
+const probability = Number("{{ probability }}");
+
+
+new Chart(
+document.getElementById('riskChart'),
+
+{
+
+type:'doughnut',
+
+data:{
+
+
+labels:[
+"Risk Probability",
+"Remaining"
+],
+
+
+datasets:[{
+
+data:[
+probability,
+100-probability
+]
+
+
+}]
+
+
+},
+
+
+options:{
+
+responsive:true
+
+}
+
+
+}
+
+);
+// Credit Risk Gauge Chart
+
+new Chart(
+document.getElementById('riskGauge'),
+
+{
+
+type:'doughnut',
+
+data:{
+
+labels:[
+"Risk Level",
+"Remaining"
+],
+
+datasets:[{
+
+data:[
+probability,
+100-probability
+],
+
+backgroundColor:[
+
+probability < 10 ? '#16a34a' :
+probability < 30 ? '#eab308' :
+'#dc2626',
+
+'#e5e7eb'
+
+],
+
+borderWidth:0
+
+}]
+
+},
+
+options:{
+
+rotation:-90,
+
+circumference:180,
+
+cutout:'70%',
+
+plugins:{
+
+legend:{
+display:false
+}
+
+}
+
+}
+
+}
+
+);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
